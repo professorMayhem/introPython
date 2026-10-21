@@ -14,14 +14,17 @@ def longestSequence(coinflips, n, side):
     maxseq = 0
 
     for i in range(n):
-        if coinflips[i] == side:
-            currentseq += 1
+        if coinflips[i] == side:       # if the current element is equal to side
+            currentseq += 1            # count it
         else:            
-            if currentseq > maxseq:
+            if currentseq > maxseq:    # otherwise, check to see whether we have a new maximum
                 maxseq = currentseq
-            currentseq = 0
-    return maxseq
+            currentseq = 0             # reset current to zero
 
+    if currentseq > maxseq:            # this is a catch-all in case the longest sequence is at the
+        maxseq = currentseq            # end of the list
+            
+    return maxseq
 
 def main():
 
@@ -30,11 +33,11 @@ def main():
 
     print("The longest sequence of Heads flips was " + str(longestSequence(coinflips, n, 0)))
     print("The longest sequence of Tails flips was " + str(longestSequence(coinflips, n, 1)))
-    
 
-    #example code below for creating empty list, passing to functions
+#=====================================================================================================
+#example code below for creating empty list, passing to functions
     
-    #call function to get n from user with exception handling
+    #call function to get n from user with exception handling, such as intinput.py
     # n = getNumFromUser()
     
     #create empty list
